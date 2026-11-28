@@ -1,0 +1,26 @@
+[
+  {
+    "file": "01-cover-desktop.jpg",
+    "path": "/",
+    "viewport": {
+      "height": 900,
+      "width": 1280
+    }
+  },
+  {
+    "file": "02-filtered-desktop.jpg",
+    "path": "/?discount=50",
+    "viewport": {
+      "height": 900,
+      "width": 1280
+    }
+  },
+  {
+    "file": "03-phone.jpg",
+    "path": "/",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  }
+]
