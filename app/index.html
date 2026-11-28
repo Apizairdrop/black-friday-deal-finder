@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="57 real Black Friday and Cyber Monday 2026 deals, each checked by hand with sale price, usual price, discount and an honest verdict.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">BLACK FRIDAY &middot; CYBER MONDAY 2026</p>
+    <h1>DealHound</h1>
+    <p class="tagline">Every deal below was checked by hand — sale price, usual price, and an
+    honest verdict on whether it is really a deal. No inflated "was" prices taken at face value.</p>
+    <p class="meta" id="meta-line">Loading deals&hellip;</p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filter deals">
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search a product, e.g. AirPods, OLED, Dyson&hellip;" autocomplete="off" aria-label="Search deals">
+      <select id="sort" aria-label="Sort deals">
+        <option value="best">Best deals first</option>
+        <option value="discount">Biggest discount</option>
+        <option value="saving">Biggest saving ($)</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+    </div>
+    <div class="chip-row" id="cat-chips" role="group" aria-label="Filter by category"></div>
+    <div class="filter-row">
+      <label>Store
+        <select id="store">
+          <option>All stores</option>
+          <option>Amazon</option>
+          <option>Walmart</option>
+          <option>Best Buy</option>
+          <option>Target</option>
+          <option>Dell</option>
+          <option>Lenovo</option>
+          <option>PlayStation Direct</option>
+        </select>
+      </label>
+      <label>Discount
+        <select id="discount">
+          <option value="0">Any discount</option>
+          <option value="25">25%+ off</option>
+          <option value="40">40%+ off</option>
+          <option value="50">50%+ off</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="signal">
+          <option value="all">All verdicts</option>
+          <option value="new-low">New low only</option>
+          <option value="strong">Strong deals only</option>
+          <option value="routine">Routine sales</option>
+          <option value="inflated">Flagged prices</option>
+        </select>
+      </label>
+      <button id="reset" type="button">Clear filters</button>
+    </div>
+    <p class="count" id="count-line"></p>
+  </section>
+
+  <section class="legend" aria-label="What the verdicts mean">
+    <h2>How to read a verdict</h2>
+    <ul>
+      <li><span class="badge new-low">NEW LOW</span> Lowest price ever tracked for that product.</li>
+      <li><span class="badge strong">STRONG DEAL</span> A deep cut on a known product — genuinely worth buying.</li>
+      <li><span class="badge routine">ROUTINE SALE</span> A typical seasonal sale. Buy it only if you wanted it anyway.</li>
+      <li><span class="badge inflated">CHECK THE PRICE</span> The "was" price looks raised, so the real saving is smaller than the tag claims.</li>
+    </ul>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount.</p>
+
+  <section class="notes">
+    <h2>Before you buy</h2>
+    <ul>
+      <li><strong>No PS5 or Xbox console has an official price cut this year.</strong> Both makers raised console prices in 2026 — anyone advertising a cheap new PS5 is selling a refurb or a markup. The only real console cut is the Switch 2 Mario Kart bundle.</li>
+      <li>Prices change hourly during Black Friday week. Every card shows when it was checked and where the price was read, so you can re-check it yourself before paying.</li>
+      <li>Store links go to the store's own search for the exact product, so they still work if a product page moves.</li>
+      <li>Sale ends with Cyber Monday, 30 Nov 2026.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>DealHound — 57 deals checked by hand on 28 Nov 2026, 18:45 WIB. Prices in US dollars, before tax. Not affiliated with any store.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
