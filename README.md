@@ -1,8 +1,8 @@
 # DealHound — Real Black Friday Deals, Checked by Hand
 
-[![black-friday-deal-finder-01](https://make.fun/badge/bounty/black-friday-deal-finder-01/Apizairdrop/black-friday-deal-finder.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
-[![rank](https://make.fun/badge/rank/black-friday-deal-finder-01/Apizairdrop/black-friday-deal-finder.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
-[![reward](https://make.fun/badge/reward/black-friday-deal-finder-01/Apizairdrop/black-friday-deal-finder.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/Apizairdrop/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/Apizairdrop/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 A static deal-finder site for Black Friday and Cyber Monday 2026. **57 real deals**,
 each checked by hand on 28 Nov 2026: sale price, usual price, discount, the store
@@ -12,7 +12,7 @@ link, when it was checked, and an honest verdict on whether it is really a deal.
 
 - Search, filter by category / store / discount / verdict, sort by best deal, biggest discount, biggest saving, or price.
 - Every deal carries a verdict badge with evidence:
-  - **NEW LOW** — lowest price ever tracked for that product (4 deals).
+  - **NEW LOW** — lowest price ever tracked for that product (5 deals).
   - **STRONG DEAL** — a deep cut on a known product.
   - **ROUTINE SALE** — a typical seasonal sale; buy it only if you wanted it anyway.
   - **CHECK THE PRICE** — the "was" price looks raised, so the real saving is smaller than the tag claims.
