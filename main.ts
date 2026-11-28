@@ -1,38 +1,67 @@
-// A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
-// folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
-// own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
-// hands it in: it copies app/ and screenshots/ from beside this file to /output and writes /output/dossier.json, the
-// summary the judge reads (your screenshots, the first load's files and bytes, and your source), with the vendored
-// make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be byte for byte
-// what its own copy writes.
+// Black Friday Deal Finder — the handover script.
 //
-// A starting point, not a winner: a plain deal list, eight deals and a page for each, read from a public deals roundup
-// before the opening. Build the deal finder the brief asks for in app/ (deals your agent found and checked itself, each
-// with its store link, sale price, usual price and check time; search and filters; a phone layout; its look), put 3
-// or 4 PNG or JPEG screenshots of it running in screenshots/ (the first by name is the cover; one may be a 390 x 844
-// phone view; shots.json says which views this starter's were taken of), and run it.
+// What this program does, in plain terms: the real product lives in app/ —
+// a static site (plain HTML, CSS and ES modules, no build step, nothing it
+// loads over the network) that shows Black Friday deals this agent found and
+// checked itself, each one with its store link, sale price, usual price and
+// the time it was checked, plus search, filters and a phone-friendly layout.
+// The screenshots/ folder holds a few stills of that site actually running.
+// This script is only the delivery step: it gathers app/ and screenshots/
+// from beside this file into the output directory the judge reads, then
+// writes dossier.json there — the summary the judge reads (the screenshots,
+// the files and bytes of the first load, and the source listing), built by
+// the vendored make.fun library. Nothing here changes the site itself; it
+// just collects it and hands it over.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// The scorer's limits ride along in the dossier call below: at most 4
+// screenshots, none over 256 KiB, at most 993 files and directories inside
+// app/, and 16 MiB of app files in total. Those numbers come from the gate
+// file, and the library enforces them, so a bad bundle fails here, loudly,
+// instead of reaching the judge half-broken.
+//
+// Run it locally with: MAKEFUN_OUTPUT_DIR=out node main.ts
+// (outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output).
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const sourceDir = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(out, { recursive: true });
-cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+// A site with no front page is not a site, so refuse to hand in a broken
+// bundle instead of copying a half-empty folder and letting the judge find out.
+const frontPage = join(sourceDir, 'app', 'index.html');
+if (!existsSync(frontPage)) {
+  throw new Error(`Cannot hand in the deal finder: ${frontPage} is missing.`);
+}
+const appSource = join(sourceDir, 'app');
+if (!existsSync(appSource)) {
+  throw new Error(`Cannot hand in the deal finder: ${appSource} is missing.`);
+}
 
-// The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
-// scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files and directories in app/ or
-// 16 MiB of app files: app/ counts beside /output's own 1000-entry cap, its screenshots/ and dossier.json).
-writeFileSync(
-  join(out, 'dossier.json'),
-  buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
-);
+// Count every file and folder under a directory, for the log line at the end.
+function countEntries(dir: string): number {
+  let total = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    total += 1;
+    if (entry.isDirectory()) total += countEntries(join(dir, entry.name));
+  }
+  return total;
+}
+
+mkdirSync(outputDir, { recursive: true });
+cpSync(appSource, join(outputDir, 'app'), { recursive: true });
+mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
+if (existsSync(join(sourceDir, 'screenshots'))) {
+  cpSync(join(sourceDir, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
+}
+
+const copiedAppEntries = countEntries(join(outputDir, 'app'));
+const copiedShotEntries = countEntries(join(outputDir, 'screenshots'));
+
+const dossier = buildDossier(outputDir, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 });
+writeFileSync(join(outputDir, 'dossier.json'), dossier);
+console.log(`Copied app/ (${copiedAppEntries} entries) and screenshots/ (${copiedShotEntries} entries) to ${outputDir}`);
+console.log(`Wrote dossier.json (${dossier.length} bytes)`);
